@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Социальная диагностика села Дивноморское</title>
+<meta name="claude:search" content="Учебный статистический обзор села Дивноморское (городской округ город-курорт Геленджик): численность по переписям, половая структура, сезонная нагрузка, ограничения территории. Карточки показателей с периодом и источником, графики и список данных, которых нет на уровне села. Похоже на дашборд социальной диагностики региона.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f2; --card:#ffffff; --ink:#12252b; --muted:#4d6269; --line:#cfdcdb;
+  --sea:#17788f; --pine:#2f5d46; --peak:#b5700f; --seasoft:#d6e9ee;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1b1f;--card:#16272c;--ink:#e6f0f0;--muted:#9bb2b8;--line:#2a4047;--sea:#4fb6cc;--pine:#7fc29b;--peak:#e3a343;--seasoft:#1d3a43;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0f1b1f;--card:#16272c;--ink:#e6f0f0;--muted:#9bb2b8;--line:#2a4047;--sea:#4fb6cc;--pine:#7fc29b;--peak:#e3a343;--seasoft:#1d3a43;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "PT Sans",Arial,sans-serif}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.2;margin:0}
+main{max-width:980px;margin:0 auto;padding:28px 18px 56px}
+.top{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;margin-bottom:34px}
+.top a{color:var(--sea);text-decoration:none;border-bottom:1px solid transparent}
+.top a:hover,.top a:focus-visible{border-color:var(--sea);outline:none}
+h1{font-size:clamp(30px,6vw,48px);max-width:16ch}
+.lead{color:var(--muted);max-width:60ch;margin:12px 0 30px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:22px 20px 20px}
+.hero h2{font-size:20px;margin-bottom:4px}
+.hero p{margin:0 0 18px;color:var(--muted);font-size:15px;max-width:62ch}
+.row{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin:10px 0}
+.row .lab{font-size:15px;color:var(--muted)}
+.track{background:var(--seasoft);height:34px;border-radius:3px;position:relative;overflow:hidden}
+.fill{height:100%;display:flex;align-items:center;padding-left:10px;font-weight:700;color:#fff;font-size:15px;white-space:nowrap}
+.f1{background:var(--sea);width:17%}
+.f2{background:var(--peak);width:100%}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+h2.sec{font-size:26px;margin:46px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+details.k{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+details.k summary{cursor:pointer;list-style:none}
+details.k summary::-webkit-details-marker{display:none}
+details.k summary:focus-visible{outline:2px solid var(--sea);outline-offset:4px}
+.k .n{font:700 28px/1.1 "PT Serif",Georgia,serif;display:block;margin:4px 0}
+.k .t{font-size:14px;color:var(--muted);display:block}
+.k .d{font-size:14px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);color:var(--muted)}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px 28px}
+.finds h3{font-size:19px;margin-bottom:4px}
+.finds p{margin:0;color:var(--muted)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.chart h3{font-size:18px;margin-bottom:10px}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--ink);font-family:"PT Sans",Arial,sans-serif}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-weight:700}
+.wrap{overflow-x:auto}
+ul.gaps{padding-left:20px;margin:0}
+ul.gaps li{margin:6px 0}
+footer{margin-top:46px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:520px){.row{grid-template-columns:1fr;gap:4px}}
+@media (prefers-reduced-motion:no-preference){.fill{transition:width .6s ease}}
+</style>
+</head>
+<body>
+<main>
+<nav class="top" aria-label="Разделы"><a href="#overview">Обзор</a><a href="#findings">Главное</a><a href="#people">Население</a><a href="#limits">Территория</a><a href="#data">О данных</a></nav>
+
+<header id="overview">
+<h1>Социальная диагностика села Дивноморское</h1>
+<p class="lead">Сколько людей живёт здесь постоянно и сколько находится в разгар лета. Показатели по селу, а не по городскому округу, с датой и источником у каждого.</p>
+<section class="hero" aria-labelledby="hh">
+<h2 id="hh">Село, которое летом становится в 5–6 раз больше</h2>
+<p>Постоянное население по переписи 2021 года и оценка числа людей на территории в пик сезона. Длина полосы пропорциональна численности.</p>
+<div class="row"><span class="lab">Живут постоянно</span><div class="track"><div class="fill f1">6 813</div></div></div>
+<div class="row"><span class="lab">В пик сезона (оценка)</span><div class="track"><div class="fill f2">35–40 тыс.</div></div></div>
+<p class="note">Полоса пика показывает верхнюю границу оценки, 40 тыс. Коэффициент сезонной нагрузки Кс = 5,1–5,9.</p>
+</section>
+</header>
+
+<section aria-labelledby="kk">
+<h2 class="sec" id="kk">Ключевые показатели</h2>
+<p class="sub">Нажмите на карточку, чтобы узнать период, расчёт и источник.</p>
+<div class="kpis">
+<details class="k"><summary><span class="t">Население, перепись 2021</span><span class="n">6 813</span><span class="t">человек</span></summary><p class="d">Постоянное население села на дату переписи 1 октября 2021 года. Источник: Росстат, ВПН-2020.</p></details>
+<details class="k"><summary><span class="t">Рост с 2002 года</span><span class="n">+17,4 %</span><span class="t">+1 008 человек</span></summary><p class="d">С 5 805 до 6 813 человек за 19 лет. Среднегодовой темп 0,8 %. Расчёт автора по данным переписей.</p></details>
+<details class="k"><summary><span class="t">Темп 2010–2021</span><span class="n">0,6 %</span><span class="t">в год, было 1,1 % в 2002–2010</span></summary><p class="d">Рост продолжается, но замедляется. Расчёт автора по данным переписей 2002, 2010 и 2021 годов.</p></details>
+<details class="k"><summary><span class="t">Женщины, 2021</span><span class="n">54,0 %</span><span class="t">1 175 на 1 000 мужчин</span></summary><p class="d">3 681 женщина и 3 132 мужчины. Источник: Росстат, ВПН-2020; доли рассчитаны автором.</p></details>
+<details class="k"><summary><span class="t">Сезонная нагрузка</span><span class="n">Кс 5,1–5,9</span><span class="t">отношение пика к постоянным</span></summary><p class="d">Кс = Nпик / Nпост. Пик 35–40 тыс. человек — оценка, официального учёта нет. Постоянные жители составляют 17–19 % людей на территории.</p></details>
+<details class="k"><summary><span class="t">Эквивалентная численность</span><span class="n">13,9–15,2 тыс.</span><span class="t">верхняя оценка</span></summary><p class="d">Постоянные жители плюс временные, пересчитанные на год. Допущено, что пик держится все 92 дня лета; на деле нагрузка ниже, поэтому оценка верхняя.</p></details>
+</div>
+</section>
+
+<section id="findings" aria-labelledby="ff">
+<h2 class="sec" id="ff">Главное</h2>
+<div class="finds">
+<div><h3>Население растёт медленнее</h3><p>Среднегодовой темп снизился с 1,1 % до 0,6 %. Разделить естественный и миграционный прирост нельзя: по селу таких данных в открытом доступе нет.</p></div>
+<div><h3>Нагрузка приходится на лето</h3><p>Дороги, водоснабжение и медицина работают в пик при числе людей в пять–шесть раз выше постоянного.</p></div>
+<div><h3>Земли мало</h3><p>Село зажато между морем и склонами, а у воды действуют водоохранные зоны и береговая полоса.</p></div>
+<div><h3>Данных о селе не хватает</h3><p>Нет возрастной структуры, занятости, доходов и мощности инфраструктуры. Муниципальные цифры на село не переносятся.</p></div>
+</div>
+</section>
+
+<section id="people" aria-labelledby="pp">
+<h2 class="sec" id="pp">Население</h2>
+<p class="sub">Постоянные жители по трём переписям.</p>
+<div class="cols">
+<div class="chart"><h3>Численность, человек</h3>
+<svg viewBox="0 0 360 220" role="img" aria-label="Столбчатая диаграмма: 2002 год — 5 805, 2010 год — 6 358, 2021 год — 6 813 человек">
+<line x1="30" y1="180" x2="350" y2="180" stroke="var(--line)"/>
+<rect x="60" y="48" width="70" height="132" fill="var(--sea)" opacity=".55"/>
+<rect x="156" y="36" width="70" height="144" fill="var(--sea)" opacity=".78"/>
+<rect x="252" y="26" width="70" height="154" fill="var(--sea)"/>
+<text x="95" y="40" text-anchor="middle" font-size="15" font-weight="700">5 805</text>
+<text x="191" y="28" text-anchor="middle" font-size="15" font-weight="700">6 358</text>
+<text x="287" y="18" text-anchor="middle" font-size="15" font-weight="700">6 813</text>
+<text x="95" y="202" text-anchor="middle" font-size="14">2002</text>
+<text x="191" y="202" text-anchor="middle" font-size="14">2010</text>
+<text x="287" y="202" text-anchor="middle" font-size="14">2021</text>
+</svg>
+<p class="note">Шкала начинается от нуля. Источник: Росстат.</p></div>
+<div class="chart"><h3>Прирост между переписями</h3>
+<div class="wrap"><table>
+<tr><th>Период</th><th>Прирост</th><th>Темп</th><th>В год</th></tr>
+<tr><td>2002–2010</td><td>+553</td><td>+9,5 %</td><td>1,1 %</td></tr>
+<tr><td>2010–2021</td><td>+455</td><td>+7,2 %</td><td>0,6 %</td></tr>
+<tr><td>2002–2021</td><td>+1 008</td><td>+17,4 %</td><td>0,8 %</td></tr>
+</table></div>
+<p class="note">Расчёт автора по данным переписей.</p></div>
+</div>
+</section>
+
+<section id="limits" aria-labelledby="ll">
+<h2 class="sec" id="ll">Территория</h2>
+<div class="cols">
+<div class="chart"><h3>Положение</h3><div class="wrap"><table>
+<tr><td>Округ</td><td>Дивноморский сельский округ, 7 населённых пунктов</td></tr>
+<tr><td>Центр округа</td><td>с 10 марта 2004 года</td></tr>
+<tr><td>До Геленджика</td><td>12–16 км по дороге</td></tr>
+<tr><td>До Краснодара</td><td>около 186 км</td></tr>
+</table></div></div>
+<div class="chart"><h3>Ограничения у воды</h3><div class="wrap"><table>
+<tr><td>Водоохранная зона моря</td><td>500 м</td></tr>
+<tr><td>Береговая полоса общего пользования</td><td>20 м</td></tr>
+<tr><td>Реки Мезыбь и Адерба</td><td>зона зависит от длины реки</td></tr>
+</table></div>
+<p class="note">Водный кодекс РФ, ст. 6 и 65.</p></div>
+</div>
+</section>
+
+<section id="data" aria-labelledby="dd">
+<h2 class="sec" id="dd">О данных</h2>
+<p class="sub">Чего в этом обзоре нет и почему.</p>
+<ul class="gaps">
+<li>Оценка «35–40 тыс. человек в сезон» не опирается на официальный учёт. Расчёты Кс и эквивалентной численности зависят от неё.</li>
+<li>Для села нет возрастной структуры, миграции, занятости, доходов, безработицы и данных по мощности школ, садов и сетей. В отличие от региональных обзоров, эти карточки здесь не заполнены сознательно.</li>
+<li>Данные Геленджика (4,3 млн туристов в 2025 году) относятся ко всему курорту и на село не переносятся.</li>
+<li>Расчётные значения помечены как расчёт автора; перед сдачей их стоит сверить с официальными таблицами Росстата.</li>
+</ul>
+</section>
+
+<footer>Учебный статистический обзор, декабрь 2026. Основа: Росстат, ВПН-2002, 2010 и 2021; Водный кодекс РФ; материалы администрации МО город-курорт Геленджик.</footer>
+</main>
+</body>
+</html>
